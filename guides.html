@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Area Guides | Sequoia A-Frame Nirvana — Things to Do Near Camp Nelson & Sequoia National Park</title>
+  <meta name="description" content="Your complete guide to exploring the Sierra Nevada from Sequoia A-Frame Nirvana. Hiking trails, Sequoia National Park tips, local dining, river adventures, and seasonal activities near Camp Nelson, CA.">
+  <meta name="keywords" content="things to do near Sequoia National Park, Camp Nelson activities, Trail of 100 Giants, Tule River, Sierra Nevada hiking, Springville CA restaurants">
+  <link rel="canonical" href="https://sequoiaaframe.com/guides.html">
+
+  <meta property="og:title" content="Area Guides | Sequoia A-Frame Nirvana">
+  <meta property="og:description" content="Curated local guides — hiking, dining, activities & Sequoia National Park tips from your hosts.">
+  <meta property="og:url" content="https://sequoiaaframe.com/guides.html">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    /* Guides page specific styles */
+    .guides-hero {
+      position: relative;
+      height: 50vh;
+      min-height: 400px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+
+    .guides-hero__bg {
+      position: absolute;
+      inset: 0;
+    }
+
+    .guides-hero__bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .guides-hero__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(19,31,19,0.3), rgba(19,31,19,0.7));
+    }
+
+    .guides-hero__content {
+      position: relative;
+      z-index: 1;
+      padding: 0 var(--container-padding) 60px;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .guides-hero__breadcrumb {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--color-gold-light);
+      margin-bottom: 16px;
+    }
+
+    .guides-hero__breadcrumb a {
+      color: rgba(255,255,255,0.6);
+      transition: color 0.3s;
+    }
+
+    .guides-hero__breadcrumb a:hover { color: var(--color-gold-light); }
+
+    .guides-hero__title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 300;
+      color: var(--color-cream);
+      line-height: 1.1;
+    }
+
+    /* Guide sections */
+    .guide-section {
+      padding: 100px 0;
+      scroll-margin-top: 80px;
+    }
+
+    .guide-section:nth-child(even) {
+      background: var(--color-warm-white);
+    }
+
+    .guide-section__header {
+      margin-bottom: 48px;
+    }
+
+    .guide-section__intro {
+      font-size: 1.1rem;
+      color: var(--color-text);
+      max-width: 700px;
+      line-height: 1.8;
+    }
+
+    .guide-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .guide-content__image {
+      border-radius: 2px;
+      overflow: hidden;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+    }
+
+    .guide-content__image img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+    }
+
+    .guide-content__body h3 {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: var(--color-charcoal);
+      margin: 32px 0 12px;
+    }
+
+    .guide-content__body h3:first-child {
+      margin-top: 0;
+    }
+
+    .guide-content__body p {
+      color: var(--color-text);
+      line-height: 1.7;
+      margin-bottom: 12px;
+    }
+
+    .guide-tip {
+      background: var(--color-cream-dark);
+      border-left: 3px solid var(--color-gold);
+      padding: 20px 24px;
+      margin: 24px 0;
+      border-radius: 0 2px 2px 0;
+    }
+
+    .guide-tip strong {
+      color: var(--color-gold-dark);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .guide-tip p {
+      font-size: 0.92rem;
+      color: var(--color-text);
+      margin: 0 !important;
+    }
+
+    .guide-list {
+      list-style: none;
+      margin: 16px 0;
+    }
+
+    .guide-list li {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--color-cream-dark);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.95rem;
+      color: var(--color-text);
+    }
+
+    .guide-list li::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: var(--color-sage);
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 8px;
+    }
+
+    .guide-list li strong {
+      color: var(--color-charcoal);
+    }
+
+    .guide-cta {
+      text-align: center;
+      padding: 80px 0;
+      background: var(--color-forest-deep);
+    }
+
+    .guide-cta h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 400;
+      color: var(--color-cream);
+      margin-bottom: 16px;
+    }
+
+    .guide-cta p {
+      color: var(--color-text-on-dark);
+      opacity: 0.7;
+      margin-bottom: 32px;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    @media (max-width: 768px) {
+      .guide-content {
+        grid-template-columns: 1fr;
+      }
+      .guide-content__image img {
+        height: 280px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="nav is-scrolled" id="nav">
+    <div class="nav__inner">
+      <a href="/" class="nav__logo">
+        <svg class="nav__logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 2L38 36H2L20 2Z" stroke="currentColor" stroke-width="2" fill="none"/>
+          <path d="M20 14L28 30H12L20 14Z" stroke="currentColor" stroke-width="1.5" fill="none" opacity="0.5"/>
+        </svg>
+        <span class="nav__logo-text">Sequoia Nirvana</span>
+      </a>
+      <button class="nav__toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav__links" id="navLinks">
+        <li><a href="/#about">The Cabin</a></li>
+        <li><a href="/#experiences">Experiences</a></li>
+        <li><a href="/#guides">Area Guides</a></li>
+        <li><a href="/#services">Services</a></li>
+        <li><a href="/#reviews">Reviews</a></li>
+        <li><a href="/#booking" class="nav__cta">Book Now</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Guides Hero -->
+  <header class="guides-hero">
+    <div class="guides-hero__bg">
+      <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1920&q=80" alt="Sierra Nevada mountain landscape near Sequoia National Park" loading="eager">
+      <div class="guides-hero__overlay"></div>
+    </div>
+    <div class="guides-hero__content">
+      <div class="guides-hero__breadcrumb">
+        <a href="/">Home</a> &nbsp;/&nbsp; Area Guides
+      </div>
+      <h1 class="guides-hero__title">Your Guide to the<br>Sierra Nevada</h1>
+    </div>
+  </header>
+
+  <!-- Sequoia National Park Guide -->
+  <section class="guide-section" id="sequoia">
+    <div class="container">
+      <div class="guide-section__header">
+        <div class="section-label">National Park</div>
+        <h2 class="section-heading">Sequoia National Park</h2>
+        <p class="guide-section__intro">Home to the world's largest trees by volume, Sequoia National Park is one of California's crown jewels. Here's everything you need for an unforgettable visit from your base at the cabin.</p>
+      </div>
+      <div class="guide-content">
+        <div class="guide-content__image">
+          <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=80" alt="Giant sequoia trees in the national park" loading="lazy">
+        </div>
+        <div class="guide-content__body">
+          <h3>Getting There</h3>
+          <p>The cabin is approximately 1.5 hours from the main entrance via Highway 190 to Highway 198. The drive itself is scenic, winding through the Sierra Nevada foothills. We recommend leaving early (before 8 AM) during peak season to avoid crowds and secure parking.</p>
+
+          <h3>Must-See Highlights</h3>
+          <ul class="guide-list">
+            <li><strong>General Sherman Tree</strong> — The world's largest tree by volume. An easy 0.8-mile trail leads to this awe-inspiring giant.</li>
+            <li><strong>Moro Rock</strong> — Climb 350 steps carved into granite for a breathtaking 360-degree panorama of the Great Western Divide.</li>
+            <li><strong>Crystal Cave</strong> — Guided tours through marble caverns with stunning formations. Book tickets in advance — they sell out.</li>
+            <li><strong>Tunnel Log</strong> — Drive through a fallen sequoia! A fun photo op that's unique to this park.</li>
+            <li><strong>Crescent Meadow</strong> — John Muir called it "the gem of the Sierra." A peaceful 1.8-mile loop through wildflower meadows.</li>
+          </ul>
+
+          <div class="guide-tip">
+            <strong>Host's Tip</strong>
+            <p>Visit on weekdays if possible. Weekend crowds, especially in summer, can mean 1-2 hour waits at the entrance. If visiting on a weekend, arrive before 8 AM or after 3 PM.</p>
+          </div>
+
+          <h3>Seasonal Notes</h3>
+          <p><strong>Spring (Mar-May):</strong> Waterfalls at peak flow, wildflowers blooming. Some higher elevation roads may still be closed.</p>
+          <p><strong>Summer (Jun-Aug):</strong> All roads and trails open. Busiest season — plan accordingly.</p>
+          <p><strong>Fall (Sep-Nov):</strong> Our favorite time. Cooler temps, thinner crowds, beautiful golden light through the sequoias.</p>
+          <p><strong>Winter (Dec-Feb):</strong> Snow creates a magical landscape. Chains may be required. Check road conditions before heading out.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hiking Trails Guide -->
+  <section class="guide-section" id="trails">
+    <div class="container">
+      <div class="guide-section__header">
+        <div class="section-label">Hiking</div>
+        <h2 class="section-heading">Trail of 100 Giants &amp; Local Hikes</h2>
+        <p class="guide-section__intro">From easy strolls among ancient giants to challenging ridge trails with panoramic views, there's a hike for every skill level right near the cabin.</p>
+      </div>
+      <div class="guide-content">
+        <div class="guide-content__body">
+          <h3>Trail of 100 Giants</h3>
+          <p>This is our top recommendation and just a 30-minute drive from the cabin. A gentle 1.3-mile loop trail winds through a grove of massive sequoias, some over 1,000 years old. Fully paved and accessible, making it perfect for all ages and fitness levels.</p>
+
+          <div class="guide-tip">
+            <strong>Host's Tip</strong>
+            <p>Go early morning or late afternoon for the best light filtering through the sequoias. It's an incredible photography opportunity.</p>
+          </div>
+
+          <h3>Nearby Trail Guide</h3>
+          <ul class="guide-list">
+            <li><strong>Nelson Trail</strong> — 2.5 miles, easy. Starts right near the cabin. A peaceful forest walk perfect for morning stretches. Look for deer and wildflowers.</li>
+            <li><strong>Belknap Creek Trail</strong> — 4 miles, moderate. Follow a creek through mixed conifer forest. Great for a half-day adventure.</li>
+            <li><strong>Dome Rock</strong> — 0.25 miles, easy. Short but spectacular. A granite dome with sweeping views of the Kern River Canyon. Arrive at sunset for magic.</li>
+            <li><strong>Needles Lookout Trail</strong> — 4.8 miles, challenging. A ridge trail leading to a historic fire lookout tower at 8,245 feet. Jaw-dropping views in every direction.</li>
+            <li><strong>Jordan Peak</strong> — 2 miles, moderate. Another fire lookout with 360-degree views. Less crowded than Needles.</li>
+          </ul>
+
+          <h3>What to Bring</h3>
+          <p>At this elevation (4,000-8,000 ft), the air is drier and the sun is stronger than you'd expect. Always carry water (more than you think you'll need), sunscreen, and layers. Weather can change quickly in the mountains.</p>
+        </div>
+        <div class="guide-content__image">
+          <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=80" alt="Hiking trail through giant sequoia forest" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dining Guide -->
+  <section class="guide-section" id="dining">
+    <div class="container">
+      <div class="guide-section__header">
+        <div class="section-label">Food &amp; Drink</div>
+        <h2 class="section-heading">Dining &amp; Provisions</h2>
+        <p class="guide-section__intro">While the cabin's fully equipped kitchen is perfect for cooking in, here are our favorite spots for dining out and stocking up.</p>
+      </div>
+      <div class="guide-content">
+        <div class="guide-content__image">
+          <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80" alt="Local dining in the Sierra Nevada foothills" loading="lazy">
+        </div>
+        <div class="guide-content__body">
+          <h3>Dining Out</h3>
+          <ul class="guide-list">
+            <li><strong>Camp Nelson General Store</strong> — Just minutes from the cabin. Grab essentials, snacks, and local goods. They also serve casual breakfast and lunch.</li>
+            <li><strong>Springville restaurants (25 min drive)</strong> — Several options in town including Mexican, American, and BBQ. A good stop on the way back from Sequoia NP.</li>
+            <li><strong>Porterville dining (45 min drive)</strong> — The closest city for a wider restaurant selection, grocery chains, and supply runs.</li>
+          </ul>
+
+          <h3>Groceries &amp; Supplies</h3>
+          <p>The nearest major grocery stores are in Porterville (45 minutes). We strongly recommend stocking up before arriving — mountain stores have limited selection and higher prices.</p>
+
+          <div class="guide-tip">
+            <strong>Book Our Grocery Stocking Service</strong>
+            <p>Don't want to worry about shopping? Send us your grocery list and we'll have the kitchen fully stocked when you arrive. Available exclusively for direct bookings.</p>
+          </div>
+
+          <h3>Coffee at the Cabin</h3>
+          <p>The cabin is equipped with both an espresso machine and a Keurig, plus French press. We provide a starter supply of coffee, creamer, and sweetener. For specialty beans, check out local roasters in Porterville before your drive up.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Activities Guide -->
+  <section class="guide-section" id="activities">
+    <div class="container">
+      <div class="guide-section__header">
+        <div class="section-label">Activities</div>
+        <h2 class="section-heading">River, Lakes &amp; Adventures</h2>
+        <p class="guide-section__intro">Beyond hiking and national parks, the region offers water sports, horseback riding, scenic drives, and seasonal activities for every type of adventurer.</p>
+      </div>
+      <div class="guide-content">
+        <div class="guide-content__body">
+          <h3>Water Activities</h3>
+          <ul class="guide-list">
+            <li><strong>Tule River</strong> — Swimming holes, fishing, and wading spots are scattered along the river, many just a short drive from the cabin. Summer is the best time for river fun.</li>
+            <li><strong>Lake Success</strong> — About 1 hour away. Boating, kayaking, fishing, and swimming. Boat rentals available seasonally.</li>
+            <li><strong>Kern River</strong> — For the adventurous: class III-V whitewater rafting. Several outfitters operate seasonally from Kernville (about 1.5 hours from the cabin).</li>
+          </ul>
+
+          <h3>Other Adventures</h3>
+          <ul class="guide-list">
+            <li><strong>Horseback Riding</strong> — Several local ranches offer guided trail rides through the Sierra Nevada foothills. Perfect for families.</li>
+            <li><strong>Stargazing</strong> — At nearly 5,000 feet with minimal light pollution, the night sky here is extraordinary. The Milky Way is clearly visible on clear nights. Don't forget to look up from the hot tub!</li>
+            <li><strong>Scenic Drives</strong> — The Western Divide Highway is one of California's most underrated scenic drives. Wind through forests and meadows with breathtaking mountain views.</li>
+            <li><strong>Wildlife Watching</strong> — Deer, hawks, woodpeckers, and occasionally bears are spotted in the area. Bring binoculars!</li>
+          </ul>
+
+          <div class="guide-tip">
+            <strong>Winter Activities</strong>
+            <p>During snowy months, the area transforms into a winter wonderland. Enjoy snowshoeing, cross-country skiing near Sequoia NP, or simply cozy up by the fire with a hot chocolate.</p>
+          </div>
+
+          <h3>Day Trip: Kings Canyon</h3>
+          <p>If you have extra days, Kings Canyon National Park (accessed through Sequoia NP) offers some of the most dramatic canyon scenery in North America. The drive along Kings Canyon Scenic Byway is unforgettable.</p>
+        </div>
+        <div class="guide-content__image">
+          <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=800&q=80" alt="River and lake activities near Camp Nelson" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="guide-cta">
+    <div class="container">
+      <h2>Ready for your mountain escape?</h2>
+      <p>Book direct and get access to exclusive add-on services, local recommendations, and personal host support.</p>
+      <a href="/#booking" class="btn btn--primary">Check Availability</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a href="/" class="footer__logo">
+            <svg class="footer__logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20 2L38 36H2L20 2Z" stroke="currentColor" stroke-width="2" fill="none"/>
+              <path d="M20 14L28 30H12L20 14Z" stroke="currentColor" stroke-width="1.5" fill="none" opacity="0.5"/>
+            </svg>
+            <span>Sequoia Nirvana</span>
+          </a>
+          <p class="footer__tagline">A modern A-frame cabin retreat nestled in the Sierra Nevada foothills, near Sequoia National Park.</p>
+          <div class="footer__social">
+            <a href="https://instagram.com/sequoianirvana" target="_blank" rel="noopener" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="https://facebook.com/profile.php" target="_blank" rel="noopener" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer__links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="/#about">The Cabin</a></li>
+            <li><a href="/#experiences">Experiences</a></li>
+            <li><a href="/#services">Add-On Services</a></li>
+            <li><a href="/#booking">Book Now</a></li>
+          </ul>
+        </div>
+        <div class="footer__links">
+          <h4>Area Guides</h4>
+          <ul>
+            <li><a href="#sequoia">Sequoia National Park</a></li>
+            <li><a href="#trails">Hiking Trails</a></li>
+            <li><a href="#dining">Dining & Provisions</a></li>
+            <li><a href="#activities">Activities</a></li>
+          </ul>
+        </div>
+        <div class="footer__links">
+          <h4>Property</h4>
+          <ul>
+            <li><a href="/#faq">FAQ</a></li>
+            <li><a href="/#reviews">Reviews</a></li>
+            <li>Camp Nelson, CA 93265</li>
+            <li>Elevation: 4,898 ft</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>&copy; 2026 Sequoia A-Frame Nirvana. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
